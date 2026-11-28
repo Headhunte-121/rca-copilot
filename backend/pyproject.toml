@@ -1,0 +1,42 @@
+[project]
+name = "rca-copilot-backend"
+version = "2.0.0"
+description = "RCA Copilot: AI-assisted RCA & CAPA module - FastAPI gateway, LangGraph agent, PostgreSQL QMS ledger"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "psycopg[binary,pool]>=3.2",
+  "python-multipart>=0.0.9",
+  "pyjwt>=2.8",
+  "argon2-cffi>=23.1",
+  "langgraph>=0.2.60",
+  "langgraph-checkpoint-postgres>=2.0",
+  "groq>=0.11",
+  "pdfplumber>=0.11",
+  "pypdfium2>=4.30",
+  "pytesseract>=0.3.10",
+  "dateparser>=1.2",
+  "structlog>=24.1",
+  "python-dotenv>=1.0",
+  "python-magic>=0.4.27; sys_platform != 'win32'",
+  "python-magic-bin>=0.4.14; sys_platform == 'win32'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "reportlab>=4", "pgserver>=0.1.4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["app/tests"]
+asyncio_mode = "auto"

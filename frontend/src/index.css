@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body { background: white; color: var(--color-slate-900); -webkit-font-smoothing: antialiased; }
+
+@layer base {
+  :focus-visible { outline: 2px solid var(--color-indigo-600); outline-offset: 2px; border-radius: 3px; }
+}
+
+/* Sections open only once AI analysis has filled them. */
+.section-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s ease; }
+.section-body[data-open="true"] { grid-template-rows: 1fr; }
+.section-body > div { min-height: 0; overflow: hidden; margin: 0 -12px; padding: 4px 12px; }
+
+/* Differential pulse (M1.8): only changed fields glow. Reduced motion gets a static outline. */
+@keyframes field-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-indigo-500) 55%, transparent); background-color: var(--color-indigo-50); }
+  100% { box-shadow: 0 0 0 10px transparent; background-color: transparent; }
+}
+.pulse-field { animation: field-pulse 1.5s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .pulse-field { animation: none; outline: 2px solid var(--color-indigo-400); outline-offset: 1px; }
+  .animate-pulse, .animate-spin { animation: none; }
+  .section-body { transition: none; }
+}

@@ -1,0 +1,179 @@
+"""Controlled vocabularies. Single source of truth for API, agent and DB checks."""
+from enum import Enum
+
+
+class StrEnum(str, Enum):
+    def __str__(self) -> str:  # pragma: no cover
+        return str(self.value)
+
+
+class RecordStatus(StrEnum):
+    PENDING_INVESTIGATION = "PENDING_INVESTIGATION"
+    READY_FOR_REVIEW = "READY_FOR_REVIEW"
+    COMMITTED = "COMMITTED"
+
+
+class Severity(StrEnum):
+    MINOR = "MINOR"
+    MAJOR = "MAJOR"
+    CRITICAL = "CRITICAL"
+
+
+class DeviationCategory(StrEnum):
+    PROCESS_PARAMETER_EXCURSION = "PROCESS_PARAMETER_EXCURSION"
+    OOS_OOT_RESULT = "OOS_OOT_RESULT"
+    EQUIPMENT_FAILURE = "EQUIPMENT_FAILURE"
+    UTILITY_FAILURE = "UTILITY_FAILURE"
+    CONTAMINATION = "CONTAMINATION"
+    RAW_MATERIAL = "RAW_MATERIAL"
+    DOCUMENTATION_DATA_INTEGRITY = "DOCUMENTATION_DATA_INTEGRITY"
+    ENVIRONMENTAL = "ENVIRONMENTAL"
+    PERSONNEL_PROCEDURAL = "PERSONNEL_PROCEDURAL"
+    PACKAGING_LABELLING = "PACKAGING_LABELLING"
+    OTHER = "OTHER"
+
+
+class MCategory(StrEnum):
+    MACHINE = "MACHINE"
+    METHOD = "METHOD"
+    MATERIAL = "MATERIAL"
+    MEASUREMENT = "MEASUREMENT"
+    MAN = "MAN"
+    MILIEU = "MILIEU"
+
+
+class FishboneState(StrEnum):
+    NOT_EVALUATED = "NOT_EVALUATED"
+    SUSPECTED = "SUSPECTED"
+    FACTORS_IDENTIFIED = "FACTORS_IDENTIFIED"
+    RULED_OUT = "RULED_OUT"
+
+
+class RootCauseCertainty(StrEnum):
+    ACTUAL = "ACTUAL"
+    MOST_LIKELY = "MOST_LIKELY"
+
+
+class CapaType(StrEnum):
+    """ICH Q10: CA and PA eliminate a cause (detected, potential). A correction fixes the instance only."""
+    CORRECTION = "CORRECTION"
+    CA = "CA"
+    PA = "PA"
+
+
+class CapaStatus(StrEnum):
+    PLANNED = "PLANNED"
+    IN_PROGRESS = "IN_PROGRESS"
+    COMPLETED = "COMPLETED"
+    VERIFIED_EFFECTIVE = "VERIFIED_EFFECTIVE"
+
+
+class OwnerDept(StrEnum):
+    QA = "QA"
+    QC_ANALYTICAL = "QC_ANALYTICAL"
+    PRODUCTION = "PRODUCTION"
+    MAINTENANCE_ENGINEERING = "MAINTENANCE_ENGINEERING"
+    UTILITIES = "UTILITIES"
+    REGULATORY_AFFAIRS = "REGULATORY_AFFAIRS"
+    SUPPLY_CHAIN = "SUPPLY_CHAIN"
+
+
+class Criticality(StrEnum):
+    LOW = "LOW"
+    MEDIUM = "MEDIUM"
+    HIGH = "HIGH"
+
+
+class GapStatus(StrEnum):
+    OPEN = "OPEN"
+    RESOLVED = "RESOLVED"
+    DEFERRED = "DEFERRED"
+
+
+class Disposition(StrEnum):
+    HOLD = "HOLD"
+    REPROCESS = "REPROCESS"
+    REWORK = "REWORK"
+    REJECT = "REJECT"
+    USE_WITH_JUSTIFICATION = "USE_WITH_JUSTIFICATION"
+
+
+class ActorType(StrEnum):
+    AI_AGENT = "AI_AGENT"
+    USER = "USER"
+    QUALIFIED_PERSON = "QUALIFIED_PERSON"
+    SYSTEM = "SYSTEM"
+
+
+class UserRole(StrEnum):
+    INVESTIGATOR = "INVESTIGATOR"
+    QP_APPROVER = "QP_APPROVER"
+
+
+class Basis(StrEnum):
+    EXTRACTED = "EXTRACTED"
+    INFERRED = "INFERRED"
+    USER_ENTERED = "USER_ENTERED"
+    NOT_PROVIDED = "NOT_PROVIDED"
+
+
+class ItemStatus(StrEnum):
+    AI_SUGGESTED = "AI_SUGGESTED"
+    EDITED = "EDITED"
+    CONFIRMED = "CONFIRMED"
+    REJECTED = "REJECTED"
+    STALE = "STALE"
+
+
+class PatchSource(StrEnum):
+    AI_INGEST = "AI_INGEST"
+    AI_EDIT = "AI_EDIT"
+    AI_REGEN = "AI_REGEN"
+    USER_MANUAL = "USER_MANUAL"
+    USER_REVIEW = "USER_REVIEW"
+    SYSTEM = "SYSTEM"
+
+
+AI_SOURCES = {PatchSource.AI_INGEST, PatchSource.AI_EDIT, PatchSource.AI_REGEN}
+
+
+class Unit(StrEnum):
+    KG = "kg"
+    G = "g"
+    L = "L"
+    DRUMS = "drums"
+    BATCHES = "batches"
+
+
+class ViewPref(StrEnum):
+    FIVE_WHYS = "FIVE_WHYS"
+    FISHBONE = "FISHBONE"
+
+
+class ParseStatus(StrEnum):
+    VALIDATING = "VALIDATING"
+    PARSING = "PARSING"
+    PARSED = "PARSED"
+    PARSED_OCR = "PARSED_OCR"
+    FAILED = "FAILED"
+
+
+class AuditAction(StrEnum):
+    INITIAL_EXTRACTION = "INITIAL_EXTRACTION"
+    DIFFERENTIAL_EDIT = "DIFFERENTIAL_EDIT"
+    MANUAL_EDIT = "MANUAL_EDIT"
+    ITEM_CONFIRMED = "ITEM_CONFIRMED"
+    ITEM_REJECTED = "ITEM_REJECTED"
+    GAP_RESOLVED = "GAP_RESOLVED"
+    GAP_DEFERRED = "GAP_DEFERRED"
+    DOCUMENT_UPLOADED = "DOCUMENT_UPLOADED"
+    AI_REGENERATION = "AI_REGENERATION"
+    UNDO = "UNDO"
+    SIGNATURE_APPLIED = "SIGNATURE_APPLIED"
+    COMMIT_RECORD = "COMMIT_RECORD"
+    COMMIT_REJECTED = "COMMIT_REJECTED"
+    SESSION_RESET = "SESSION_RESET"
+    STALENESS_PROPAGATED = "STALENESS_PROPAGATED"
+
+
+M_CATEGORIES = [m.value for m in MCategory]
