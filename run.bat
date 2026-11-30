@@ -50,9 +50,22 @@ if %ERRORLEVEL% NEQ 0 (
 echo [OK] Database schema and users initialized.
 echo.
 
-:: 3. Launch Backend (FastAPI on Port 8000)
-echo [3/4] Launching FastAPI Backend on http://localhost:8000 ...
-start "RCA Copilot Backend (FastAPI - Port 8000)" /d "%~dp0backend" cmd /k "venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
+:: 3. Launch Backend (FastAPI on port 8000, or 8001 if another program already uses 8000)
+set "BACKEND_PORT=8000"
+netstat -ano | findstr /R /C:":8000 .*LISTENING" >nul
+if not errorlevel 1 set "BACKEND_PORT=8001"
+if "%BACKEND_PORT%"=="8001" (
+    netstat -ano | findstr /R /C:":8001 .*LISTENING" >nul
+    if not errorlevel 1 (
+        echo [ERROR] Ports 8000 and 8001 are both in use by other programs.
+        echo Close one of them, then run this file again.
+        pause
+        exit /b 1
+    )
+    echo [NOTICE] Port 8000 is already used by another program, so the backend will use port 8001.
+)
+echo [3/4] Launching FastAPI Backend on http://localhost:%BACKEND_PORT% ...
+start "RCA Copilot Backend (FastAPI - Port %BACKEND_PORT%)" /d "%~dp0backend" cmd /k "venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port %BACKEND_PORT%"
 
 :: 4. Launch Frontend (Vite on Port 5173)
 echo [4/4] Launching Frontend on http://localhost:5173 ...
@@ -62,7 +75,7 @@ if not exist "%~dp0frontend\node_modules" (
     call npm install
     popd
 )
-start "RCA Copilot Frontend (Vite - Port 5173)" /d "%~dp0frontend" cmd /k "npm run dev"
+start "RCA Copilot Frontend (Vite - Port 5173)" /d "%~dp0frontend" cmd /k "set BACKEND_URL=http://localhost:%BACKEND_PORT%&& npm run dev"
 
 echo.
 echo =====================================================================
@@ -70,7 +83,7 @@ echo               RCA Copilot Launched
 echo =====================================================================
 echo.
 echo   Frontend UI : http://localhost:5173
-echo   Backend API : http://localhost:8000/docs
+echo   Backend API : http://localhost:%BACKEND_PORT%/docs
 echo.
 echo   Demo Login Credentials ^& Role Permissions:
 echo   -------------------------------------------------------------------
