@@ -1,5 +1,7 @@
 # RCA Copilot: AI-Assisted Root Cause Analysis & CAPA
 
+[![CI](https://github.com/Headhunte-121/rca-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/Headhunte-121/rca-copilot/actions/workflows/ci.yml)
+
 An AI copilot for investigating quality incidents in pharmaceutical API (Active Pharmaceutical Ingredient) manufacturing. Give it an incident memo, a PDF report or an email, and it drafts the investigation record: batch context, a 5 Whys chain and 6M fishbone, a suggested root cause, missing evidence, and a CAPA plan. A person reviews every item, and a Qualified Person signs before the record is saved.
 
 > **Student project.** Built by Nikhil Gavel as a technical assessment. It demonstrates the controls a regulated workflow needs, but it is not a validated GxP system. All sample data is fictional.
