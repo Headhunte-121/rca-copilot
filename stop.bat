@@ -10,9 +10,8 @@ echo.
 
 :: Only this app's processes are stopped: Python on the backend ports and Node on the frontend port.
 :: Other programs on the same ports, such as Docker publishing another project on 8000, are left alone.
-echo Stopping the backend (FastAPI on port 8000 or 8001)...
-call :stop_port 8000 python.exe
-call :stop_port 8001 python.exe
+echo Stopping the backend (FastAPI on ports 8000 to 8005)...
+for %%p in (8000 8001 8002 8003 8004 8005) do call :stop_port %%p python.exe
 echo Stopping the frontend (Vite on port 5173)...
 call :stop_port 5173 node.exe
 

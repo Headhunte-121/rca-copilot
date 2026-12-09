@@ -50,20 +50,20 @@ if %ERRORLEVEL% NEQ 0 (
 echo [OK] Database schema and users initialized.
 echo.
 
-:: 3. Launch Backend (FastAPI on port 8000, or 8001 if another program already uses 8000)
-set "BACKEND_PORT=8000"
-netstat -ano | findstr /R /C:":8000 .*LISTENING" >nul
-if not errorlevel 1 set "BACKEND_PORT=8001"
-if "%BACKEND_PORT%"=="8001" (
-    netstat -ano | findstr /R /C:":8001 .*LISTENING" >nul
-    if not errorlevel 1 (
-        echo [ERROR] Ports 8000 and 8001 are both in use by other programs.
-        echo Close one of them, then run this file again.
-        pause
-        exit /b 1
+:: 3. Launch Backend (FastAPI on the first free port from 8000 to 8005)
+set "BACKEND_PORT="
+for %%p in (8000 8001 8002 8003 8004 8005) do (
+    if not defined BACKEND_PORT (
+        netstat -ano | findstr /R /C:":%%p .*LISTENING" >nul || set "BACKEND_PORT=%%p"
     )
-    echo [NOTICE] Port 8000 is already used by another program, so the backend will use port 8001.
 )
+if not defined BACKEND_PORT (
+    echo [ERROR] Ports 8000 to 8005 are all in use by other programs.
+    echo Close one of them, then run this file again.
+    pause
+    exit /b 1
+)
+if not "%BACKEND_PORT%"=="8000" echo [NOTICE] Port 8000 is already used by another program, so the backend will use port %BACKEND_PORT%.
 echo [3/4] Launching FastAPI Backend on http://localhost:%BACKEND_PORT% ...
 start "RCA Copilot Backend (FastAPI - Port %BACKEND_PORT%)" /d "%~dp0backend" cmd /k "venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port %BACKEND_PORT%"
 
